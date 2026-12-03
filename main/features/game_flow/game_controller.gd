@@ -40,10 +40,8 @@ func toggle_pause() -> void:
 
 
 func update_game_state() -> void:
-	# check if any grid tiles are in the top row and lose if so
-	for i: int in range(GameConstants.WIDTH):
-		if state.grid[i] != 0:
-			state.status = GameState.GAME_STATUS.LOST
+	if _grid_controller.is_top_row_occupied():
+		state.status = GameState.GAME_STATUS.LOST
 
 func _process(delta: float) -> void:
 	if state:
@@ -63,7 +61,7 @@ func _process(delta: float) -> void:
 						update_game_state()
 						_grid_controller.generate_new_active_tile_shape()
 					else:
-						state.current_active_shape.offset += Vector2i(0, 1)
+						_grid_controller.drop_active_shape()
 			
 			# todo: allow holding down
 			if Input.is_action_pressed("right"):

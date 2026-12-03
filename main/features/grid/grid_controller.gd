@@ -63,6 +63,13 @@ func is_current_shape_touching_ground() -> bool:
 		return false
 	return state.current_active_shape.tiles.any(is_touching_ground)
 
+func drop_active_shape() -> void:
+	if state.current_active_shape:
+		state.current_active_shape.offset += Vector2i(0, 1)
+
+func is_top_row_occupied() -> bool:
+	return range(GameConstants.WIDTH).any(func(i: int) -> bool: return state.grid[i] != GameConstants.TILE.NONE)
+
 func get_drop_preview_tiles() -> Array[Vector2i]:
 	var tiles: Array[Vector2i] = state.current_active_shape.tiles
 	var drop_y: int = GameConstants.HEIGHT - 1
