@@ -40,13 +40,14 @@ func bind_services(sfx: SFXPlayer, music: MusicPlayer, gsh: GameStateHolder) -> 
 	_music = music
 	_game_state_holder = gsh
 
-	_game_controller.bind_services(_score_controller, _grid_controller, gsh, renderer, _sfx, _music)
+	_game_controller.bind_services(_score_controller, _grid_controller, gsh, _sfx, _music)
 	_grid_controller.bind_services(gsh, _shape_lib, _sfx)
 	_score_controller.bind_services(gsh)
 	_camera.initialize()
 	
 	_grid_controller.on_row_clear.connect(_camera.request_shake_screen.emit)
 	_game_controller.on_game_loss.connect(on_game_loss.emit)
+	_game_controller.on_state_updated.connect(renderer.update)
 	_grid_controller.request_add_score.connect(_score_controller.add_score)
 	
 	renderer.bind_services(_grid_controller, _game_state_holder)

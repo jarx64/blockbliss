@@ -37,7 +37,7 @@ project/assembly_name="Tetgd"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/gd2cs.py/plugin.cfg", "res://addons/gdUnit4/plugin.cfg")
+enabled=PackedStringArray("res://addons/gdUnit4/plugin.cfg")
 
 [gd2cs]
 
@@ -77,4 +77,5 @@ down={
 
 [rendering]
 
+textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.0430392, 0.0430392, 0.0430391, 1)

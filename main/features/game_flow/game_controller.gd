@@ -1,11 +1,11 @@
 class_name GameController extends Node
 
 signal on_game_loss
+signal on_state_updated
 
 var _score_controller: ScoreController
 var _grid_controller: GridController
 var _game_state_holder: GameStateHolder
-var _renderer: GridRenderer
 var _sfx: SFXPlayer
 var _music: MusicPlayer
 
@@ -16,13 +16,11 @@ var state: GameState:
 func bind_services(score_controller: ScoreController,\
 		grid_controller: GridController,\
 		game_state_holder: GameStateHolder,\
-		renderer: GridRenderer,
-		sfx: SFXPlayer,
+		sfx: SFXPlayer,\
 		music: MusicPlayer) -> void:
 	_score_controller = score_controller
 	_grid_controller = grid_controller
 	_game_state_holder = game_state_holder
-	_renderer = renderer
 	_sfx = sfx
 	_music = music
 	
@@ -81,8 +79,7 @@ func _process(delta: float) -> void:
 			if Input.is_action_just_pressed("up"):
 				_grid_controller.rotate_active_blocks()
 
-			# TODO: Maybe clean up this dependency later?
-			_renderer.update()
+			on_state_updated.emit()
 		elif state.status == GameState.GAME_STATUS.LOST:
 			on_game_loss.emit()
 		
